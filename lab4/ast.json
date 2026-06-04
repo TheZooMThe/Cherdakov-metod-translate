@@ -1,0 +1,144 @@
+﻿{
+  "kind": "Program",
+  "functions": [
+    {
+      "kind": "FunctionDecl",
+      "return_type": {
+        "kind": "Type",
+        "name": "int",
+        "base": "int",
+        "const": false,
+        "reference": false
+      },
+      "name": "main",
+      "params": [],
+      "body": {
+        "kind": "BlockStmt",
+        "statements": [
+          {
+            "kind": "VarDeclStmt",
+            "declarations": [
+              {
+                "kind": "VarDecl",
+                "type": {
+                  "kind": "Type",
+                  "name": "int",
+                  "base": "int",
+                  "const": false,
+                  "reference": false
+                },
+                "name": "x",
+                "init": null
+              },
+              {
+                "kind": "VarDecl",
+                "type": {
+                  "kind": "Type",
+                  "name": "int",
+                  "base": "int",
+                  "const": false,
+                  "reference": false
+                },
+                "name": "i",
+                "init": {
+                  "kind": "LiteralExpr",
+                  "literal_type": "CONSTANT_INT",
+                  "value": "5"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "WhileStmt",
+            "condition": {
+              "kind": "BinaryExpr",
+              "operator": "<=",
+              "left": {
+                "kind": "IdentifierExpr",
+                "name": "i"
+              },
+              "right": {
+                "kind": "LiteralExpr",
+                "literal_type": "CONSTANT_INT",
+                "value": "10"
+              }
+            },
+            "body": {
+              "kind": "BlockStmt",
+              "statements": [
+                {
+                  "kind": "ExprStmt",
+                  "expr": {
+                    "kind": "AssignExpr",
+                    "operator": "+=",
+                    "left": {
+                      "kind": "IdentifierExpr",
+                      "name": "x"
+                    },
+                    "right": {
+                      "kind": "IdentifierExpr",
+                      "name": "i"
+                    }
+                  }
+                },
+                {
+                  "kind": "ExprStmt",
+                  "expr": {
+                    "kind": "UnaryExpr",
+                    "operator": "++",
+                    "prefix": false,
+                    "operand": {
+                      "kind": "IdentifierExpr",
+                      "name": "i"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "kind": "ExprStmt",
+            "expr": {
+              "kind": "BinaryExpr",
+              "operator": "<<",
+              "left": {
+                "kind": "BinaryExpr",
+                "operator": "<<",
+                "left": {
+                  "kind": "BinaryExpr",
+                  "operator": "<<",
+                  "left": {
+                    "kind": "IdentifierExpr",
+                    "name": "std::cout"
+                  },
+                  "right": {
+                    "kind": "LiteralExpr",
+                    "literal_type": "STRING",
+                    "value": "\"result=\""
+                  }
+                },
+                "right": {
+                  "kind": "IdentifierExpr",
+                  "name": "x"
+                }
+              },
+              "right": {
+                "kind": "LiteralExpr",
+                "literal_type": "STRING",
+                "value": "\"\\n\""
+              }
+            }
+          },
+          {
+            "kind": "ReturnStmt",
+            "expr": {
+              "kind": "LiteralExpr",
+              "literal_type": "CONSTANT_INT",
+              "value": "0"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
